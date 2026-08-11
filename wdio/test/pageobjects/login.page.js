@@ -1,4 +1,4 @@
-const { $ } = require('@wdio/globals')
+const { $ } = require('@wdio/globals') // $ = mengambil satu element, $$ = mengambil banyak element
 const Page = require('./page');
 
 /**

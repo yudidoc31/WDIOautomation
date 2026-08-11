@@ -21,8 +21,9 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        // './test/specs/**/*.js',
-        './test/specs/testcrhome.js'
+        './test/specs/test.e2e.js'
+        //'./test/specs/**/*.js', // ini defaultnya, pasti nagmbil ke file ini "test.e2e.js"
+        // './test/specs/testcrhome.js'
     ],
     // Patterns to exclude.
     exclude: [
@@ -51,7 +52,7 @@ exports.config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        browserName: 'Edge'
+        browserName: 'Chrome'
     }],
 
     //
