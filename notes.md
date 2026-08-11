@@ -133,9 +133,42 @@ Buat Folder Baru -> mkdir wdio
                                                { $ npx wdio run wdio.conf.mjs --spec test/specs/login.e2e.js]
 
 
-      Menjalankan perintah dari file utama/induk (wdio.config.js) -> { $ }
-                                                                            ![alt text](image.png)
+      Menjalankan perintah dari file utama/induk (wdio.config.js) -> { $ npm run wdio }
+[alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
 
+
+Jadi pertama:
+    dari file package.json di bagian scrpt: "wdio": "wdio run ./wdio.conf.js" jadi perintah di terminal bashnya: $ npm run wdio (catatan: ini pake module ES)
+                      $ npx wdio run wdio.conf.js
+
+jadi Kedua:
+    terminal membaca file 'wdio.conf.js' induknya karena setelan mesinnya dari sini ada:
+        - menjalankannya dimana, misal: Local
+        - mesin webnya pake apa, misal: Chrome atau Edge
+        - induk filenya yang mana, misal: ./test/specs/test.e2e.js
+        - dan settingan2 lainnya
+
+Jadi Ketiga:
+    Menjalankan skenario testnya didalam file test/specs/test.e2e.js (ini induk file keseluruhan test fitur/skenario bisa dimasukkan disini dengan format file.robot(kalau di robot frmaework)
+    jadi bisa masukkan fitur login, register (all) dalam satu file ini yang mengambil dari file robot fitur lainnya
+
+Jadi Keempat
+    test/pageobjects/login.page.js (bisa dibilang file TestCase.robotnya kalau dirobotframework) jadi bisa ngambil gherkin fiturnya
+    yang nantinya ngambil file variable2 lainnya atau resource.nya. misal:
+        - resourec skenario login
+        - skenario input field
+
+Jadi Kelima
+    ada file page.js
+    dimana kalau dirobot itu GlobalKeyworad.resource (bisa dipanggil berulang) atau penyimpanan link web dan locator2nya ![alt text](image-5.png)
+
+Jadi Keenam
+    ada file secure.page.js ini dibuat otomatis oleh wdio.nya (Kalau di robot variable.resourcnya) ![alt text](image-6.png)
+
+@@@@@@@ == Nah Kesimpulan alurnya seperti ini ![alt text](image-4.png) 
 
 # {{{{{{Free Practie 1}]]]]
                   // --- ini code variabel dan pemanggilan yang salah---\\
@@ -145,7 +178,7 @@ Buat Folder Baru -> mkdir wdio
 
                             it('Open Facebook', async () => {
 
-                                await browser.ur(facebook)
+                                await browser.url(facebook)
 
                             })
 
