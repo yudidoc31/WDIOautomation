@@ -170,6 +170,10 @@ Jadi Keenam
 
 @@@@@@@ == Nah Kesimpulan alurnya seperti ini ![alt text](image-4.png) 
 
+
+ini perintah menjalankan 1 skenario yaitu skenario/fitur login
+    $ npx wdio run wdio.conf.js --test test/login.page.js
+
 # {{{{{{Free Practie 1}]]]]
                   // --- ini code variabel dan pemanggilan yang salah---\\
                         const facebook = ('https://facebook.com')
